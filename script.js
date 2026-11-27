@@ -126,21 +126,3 @@ function updateClock() {
 }
 updateClock();
 setInterval(updateClock, 1000);
-
-// --- TASKBAR BUTTON FUNCTIONALITY ---
-const taskbarButton = document.querySelector('.taskbar-button');
-const matrixWindow = document.querySelector('.xp-window');
-
-if (taskbarButton && matrixWindow) {
-    taskbarButton.addEventListener('click', () => {
-        const isMinimized = matrixWindow.classList.contains('minimized');
-        
-        if (isMinimized) {
-            matrixWindow.classList.remove('minimized');
-            taskbarButton.classList.add('active');
-        } else {
-            matrixWindow.classList.add('minimized');
-            taskbarButton.classList.remove('active');
-        }
-    });
-}

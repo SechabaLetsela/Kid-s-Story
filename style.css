@@ -147,13 +147,6 @@ body {
     transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
-/* The minimized state */
-.xp-window.minimized {
-    transform: scale(0.1) translateY(50vh);
-    opacity: 0;
-    pointer-events: none;
-}
-
 .xp-titlebar {
     background: #003B00;
     color: #00FF41;
