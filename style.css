@@ -37,12 +37,11 @@ body {
     position: absolute;
     top: 20px;
     left: 20px;
-    display: flex;
-    flex-direction: column;
-    flex-wrap: wrap;
-    height: calc(100vh - 74px); /* Full height minus taskbar */
-    gap: 20px;
-    align-content: flex-start;
+    display: grid;
+    grid-template-rows: repeat(4, 75px);
+    grid-auto-flow: column;
+    grid-auto-columns: 75px;
+    gap: 10px 15px;
     z-index: 1;
 }
 
@@ -145,6 +144,14 @@ body {
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* The minimized state */
+.xp-window.minimized {
+    transform: scale(0.1) translateY(50vh);
+    opacity: 0;
+    pointer-events: none;
 }
 
 .xp-titlebar {
@@ -160,7 +167,9 @@ body {
     border-bottom: 1px solid #00FF41;
 }
 
-.xp-controls { display: flex; gap: 2px; }
+.xp-controls {
+    display: flex; gap: 2px; 
+}
 
 .xp-btn {
     width: 22px; height: 22px;
@@ -299,6 +308,83 @@ body {
     align-items: center;
     border-left: 1px solid #1c63d4;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.3);
+}
+
+/* --- SYSTEM TRAY --- */
+.system-tray {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 8px;
+    border-left: 1px solid #1c63d4;
+    background: linear-gradient(to bottom, #1290e9, #0f74c4);
+}
+
+.tray-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+    object-fit: contain;
+    cursor: default;
+}
+
+/* --- TASKBAR APPS AREA --- */
+.taskbar-apps {
+    flex-grow: 1;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 2px 4px;
+}
+
+/* --- TASKBAR BUTTON --- */
+.taskbar-button {
+    height: 26px;
+    min-width: 160px;
+    max-width: 200px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(to bottom, 
+        #3c8df3 0%, 
+        #245edb 40%, 
+        #1c63d4 100%
+    );
+    border: 1px solid #1c63d4;
+    border-radius: 3px;
+    cursor: pointer;
+    box-shadow: 
+        inset 1px 1px 0 rgba(255, 255, 255, 0.3),
+        inset -1px -1px 0 rgba(0, 0, 0, 0.2);
+}
+
+.taskbar-button.active {
+    background: linear-gradient(to bottom, 
+        #1c63d4 0%, 
+        #245edb 40%, 
+        #3c8df3 100%
+    );
+    box-shadow: 
+        inset 1px 1px 2px rgba(0, 0, 0, 0.3),
+        inset -1px -1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.taskbar-button-text {
+    color: white;
+    font-family: 'Tahoma', sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.4);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.taskbar-button-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+    object-fit: contain;
 }
 
 /* --- WINDOWS XP TOOLTIPS --- */
